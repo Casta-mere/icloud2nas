@@ -21,6 +21,19 @@ run `make image` in a source checkout and set `image: icloud2nas:local` in `comp
 Restarting interrupts a sync that is running: the run is marked failed ("daemon restarted") and
 the next scheduled run picks the library up again. Update between syncs if you can.
 
+### With an AI agent
+
+[`.agent/skills/icloud2nas-deploy/`](../.agent/skills/icloud2nas-deploy/SKILL.md) is an agent
+skill (Claude Code loads it from `.claude/skills` in this repository; link the folder into
+`~/.claude/skills` to use it elsewhere). Its `deploy.sh` does the update above for one target,
+on this machine or over ssh: it refuses while a sync is running, pulls first (a failed pull changes
+nothing), pins or unpins `I2N_TAG` (next section), restarts the service and waits until the
+container is healthy, printing a rollback command when it is not. It has no built-in target:
+copy [`deploy.env.example`](../.agent/skills/icloud2nas-deploy/deploy.env.example) outside the
+repository, fill it in and pass it with `--config`. The script also works without an agent:
+
+    .agent/skills/icloud2nas-deploy/deploy.sh --config ~/.config/icloud2nas-deploy/nas.env [TAG]
+
 The service checks ghcr.io for a newer release about a minute after it starts and then once a
 day (never during first-run setup, before LAN or WAN is chosen), and the web UI announces one;
 it never updates itself. The check goes through the container's `HTTPS_PROXY`/`NO_PROXY` when
