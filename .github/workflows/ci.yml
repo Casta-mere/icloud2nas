@@ -32,7 +32,7 @@ jobs:
       - name: Lint, typecheck, tests
         run: make check DC_FLAGS=-T
       - name: ShellCheck
-        run: find docker scripts -type f -name '*.sh' -print0 | xargs -0 -r shellcheck
+        run: find docker scripts .agent/skills -type f -name '*.sh' -print0 | xargs -0 -r shellcheck
 
   web:
     runs-on: ubuntu-24.04

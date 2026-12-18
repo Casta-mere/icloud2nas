@@ -52,7 +52,10 @@ and [`.env.example`](.env.example):
    devices. The account's library is found and its first full sync starts.
 
 [docs/deploy.md](docs/deploy.md) covers what to mount as `/photos`, file owners, updating, pinning
-a version, reverse proxies and backing up the secret key.
+a version, reverse proxies and backing up the secret key. To let an AI agent such as Claude Code
+update, pin or roll back a deployment, use the
+[`icloud2nas-deploy` skill](.agent/skills/icloud2nas-deploy/SKILL.md)
+([docs/deploy.md](docs/deploy.md#with-an-ai-agent)).
 
 ## Development
 
